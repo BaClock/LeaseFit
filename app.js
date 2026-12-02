@@ -1,120 +1,7 @@
 'use strict';
 
-const objects = [
-  { name: 'А', area: 42, rent: 85000, extra: 15000, sales: 90, technical: 'ok' },
-  { name: 'Б', area: 36, rent: 68000, extra: 10000, sales: 82, technical: 'unknown' },
-  { name: 'В', area: 54, rent: 95000, extra: 18000, sales: 105, technical: 'blocked' }
-];
-const multipliers = { weak: 0.8, base: 1, strong: 1.2 };
-const money = value => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(value).replace(/\u00a0/g, ' ');
+// Общая навигация лендинга.
 const byId = id => document.getElementById(id);
-let selectedObject = 0;
-let selectedScenario = 'base';
-
-function calculate(object, scenario) {
-  const sales = object.sales * multipliers[scenario];
-  const contribution = sales * 300 * 30 * 0.6;
-  const limit = Math.round(contribution - 310000 - object.extra - 60000);
-  const cash = Math.round(contribution - 310000 - object.extra - object.rent);
-  const breakEven = Math.ceil((310000 + object.extra + object.rent) / (300 * 30 * 0.6));
-  return { sales, limit, cash, breakEven };
-}
-
-function render() {
-  const object = objects[selectedObject];
-  const result = calculate(object, selectedScenario);
-  byId('object-title').innerHTML = `Помещение ${object.name} <span>${object.area} м²</span>`;
-  byId('object-panel').setAttribute('aria-labelledby', `object-tab-${selectedObject}`);
-  document.querySelectorAll('[data-object]').forEach(button => {
-    const active = Number(button.dataset.object) === selectedObject;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-selected', String(active));
-    button.tabIndex = active ? 0 : -1;
-  });
-  document.querySelectorAll('[data-scenario]').forEach(button => {
-    const active = button.dataset.scenario === selectedScenario;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  byId('rent-limit').innerHTML = `${money(result.limit)} <small>₽/мес.</small>`;
-  byId('cash-left').innerHTML = `${money(result.cash)} <small>₽/мес.</small>`;
-  byId('rent-limit').classList.toggle('negative', result.limit < 0);
-  byId('cash-left').classList.toggle('negative', result.cash < 0);
-  byId('break-even').innerHTML = `${result.breakEven} <small>покупок/день</small>`;
-  byId('sales-assumption').textContent = `в сценарии заложено ${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(result.sales)}`;
-  byId('asking-value').textContent = `${money(object.rent)} ₽`;
-  byId('limit-value').textContent = `${money(Math.max(0, result.limit))} ₽`;
-  const max = Math.max(object.rent, result.limit, 100000) * 1.1;
-  byId('asking-bar').style.width = `${object.rent / max * 100}%`;
-  byId('limit-bar').style.width = `${Math.max(0, result.limit) / max * 100}%`;
-  const status = byId('technical-status');
-  const power = byId('power-check');
-  status.className = 'analysis-status';
-  const entry = document.querySelector('.checklist > span:first-child');
-  entry.innerHTML = '<i class="check-dot">✓</i> Отдельный вход';
-  power.innerHTML = '<i class="check-dot">✓</i> Мощность задана';
-  if (object.technical === 'blocked') {
-    status.textContent = 'Есть технический блокер';
-    status.classList.add('blocked');
-    entry.innerHTML = '<i class="block-dot">×</i> Нет отдельного входа';
-  } else if (object.technical === 'unknown') {
-    status.textContent = 'Нужно уточнить мощность';
-    status.classList.add('warning');
-    power.innerHTML = '<i class="question-dot">?</i> Мощность неизвестна';
-  } else {
-    status.textContent = 'Параметры в примере заданы';
-  }
-  let title, copy, type = '', icon = '↗';
-  if (object.technical === 'blocked') {
-    title = 'Сначала — техническое ограничение';
-    copy = 'В этом примере отдельный вход обязателен, а у помещения его нет. Положительная экономика не отменяет блокер: нужно проверить возможность его устранения.';
-    type = 'blocked'; icon = '×';
-  } else if (result.cash < 0) {
-    title = 'Сценарий не покрывает расходы';
-    copy = `Операционный дефицит — ${money(-result.cash)} ₽ в месяц. При заложенных продажах текущая аренда не укладывается в экономику. Пересмотрите условия и предпосылки.`;
-    type = 'warning'; icon = '!';
-  } else if (result.limit < object.rent) {
-    title = 'Есть повод обсудить ставку';
-    copy = `Для целевого остатка 60 000 ₽ аренда должна быть ниже на ${money(object.rent - result.limit)} ₽ в месяц.${object.technical === 'unknown' ? ' До рекомендации также подтвердите мощность.' : ' Проверьте возможность изменения условий.'}`;
-    type = 'warning'; icon = '!';
-  } else if (object.technical === 'unknown') {
-    title = 'Экономика сходится, мощность неизвестна';
-    copy = `Аренда ниже расчётного предела на ${money(result.limit - object.rent)} ₽. Подтвердите мощность под оборудование: без этого рано рекомендовать помещение.`;
-    type = 'warning'; icon = '?';
-  } else {
-    title = 'Есть запас для обсуждения';
-    copy = `Аренда ниже расчётного предела на ${money(result.limit - object.rent)} ₽. Проверьте предпосылки продаж${selectedScenario !== 'weak' ? ' и слабый сценарий' : ''} перед рекомендацией клиенту.`;
-  }
-  byId('decision-box').className = `decision-box ${type}`.trim();
-  byId('decision-title').textContent = title;
-  byId('decision-copy').textContent = copy;
-  byId('decision-icon').textContent = icon;
-}
-
-document.querySelectorAll('[data-object]').forEach(button => {
-  button.addEventListener('click', () => { selectedObject = Number(button.dataset.object); render(); });
-  button.addEventListener('keydown', event => {
-    const keys = ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
-    if (!keys.includes(event.key)) return;
-    event.preventDefault();
-    if (event.key === 'Home') selectedObject = 0;
-    else if (event.key === 'End') selectedObject = objects.length - 1;
-    else selectedObject = (selectedObject + (['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1) + objects.length) % objects.length;
-    render();
-    document.querySelector(`[data-object="${selectedObject}"]`).focus();
-  });
-});
-document.querySelectorAll('[data-scenario]').forEach(button => {
-  button.addEventListener('click', () => { selectedScenario = button.dataset.scenario; render(); });
-});
-document.querySelectorAll('[aria-controls="rent-explanation"], [aria-controls="demo-method"]').forEach(button => {
-  button.addEventListener('click', () => {
-    const expanded = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(expanded));
-    byId(button.getAttribute('aria-controls')).hidden = !expanded;
-    if (button.classList.contains('method-toggle')) button.querySelector('span').textContent = expanded ? '−' : '+';
-  });
-});
 const menuButton = document.querySelector('.menu-toggle');
 function closeMenu() { menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Открыть меню'); byId('mobile-nav').hidden = true; }
 menuButton.addEventListener('click', () => {
@@ -126,4 +13,161 @@ menuButton.addEventListener('click', () => {
 document.querySelectorAll('#mobile-nav a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !byId('mobile-nav').hidden) { closeMenu(); menuButton.focus(); } });
 window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
-render();
+
+function initDemo() {
+  const formats = {
+    office: { use: 'office', budget: 70000, areaMin: 25, areaMax: 65, power: 5, wish: 'entrance' },
+    retail: { use: 'retail', budget: 135000, areaMin: 40, areaMax: 100, power: 10, wish: 'windows' },
+    grocery: { use: 'retail', budget: 175000, areaMin: 70, areaMax: 130, power: 25, wish: 'parking' }
+  };
+  const wishLabels = {
+    entrance: { yes: 'Есть отдельный вход', no: 'Отдельного входа нет' },
+    windows: { yes: 'Есть витринные окна', no: 'Витринных окон нет' },
+    parking: { yes: 'Есть парковка', no: 'Парковки нет' }
+  };
+
+  // Вымышленные объекты из набора показа MVP. Доплаты объединены в одну сумму.
+  const premises = [
+    { name: 'Офис А', use: 'office', area: 42, rent: 45000, fees: 7000, power: 8, wishes: [] },
+    { name: 'Офис Б', use: 'office', area: 54, rent: 52000, fees: 8000, power: 10, wishes: ['entrance', 'parking'] },
+    { name: 'Торговый блок А', use: 'retail', area: 64, rent: 90000, fees: 13000, power: 20, wishes: ['entrance', 'windows'] },
+    { name: 'Торговый блок Б', use: 'retail', area: 86, rent: 110000, fees: 15000, power: 20, wishes: ['entrance'] },
+    { name: 'Торговый блок В', use: 'retail', area: 113, rent: 126000, fees: 13000, power: 40, wishes: ['entrance', 'parking'] },
+    { name: 'Торговый блок Г', use: 'retail', area: 90, rent: 112000, fees: 12000, power: 35, wishes: ['entrance'] },
+    { name: 'Офис В', use: 'office', area: 54, rent: 280000, fees: 20000, power: 15, wishes: ['entrance', 'parking'] },
+    { name: 'Склад А', use: 'warehouse', area: 830, rent: 70000, fees: 10000, power: 60, wishes: ['entrance', 'parking'] },
+    { name: 'Торговый блок Д', use: 'retail', area: 64, rent: 80000, fees: 11000, power: null, wishes: ['entrance', 'parking', 'windows'] }
+  ];
+
+  const numberFormat = new Intl.NumberFormat('ru-RU');
+  const money = value => `${numberFormat.format(value)} ₽`;
+
+  function assessPremises(object, profile) {
+    const monthly = object.rent + object.fees;
+    const reasons = [];
+    if (object.use !== profile.use) {
+      reasons.push('Назначение помещения не подходит для выбранного формата.');
+    }
+    if (object.area < profile.areaMin || object.area > profile.areaMax) {
+      reasons.push(`Площадь вне диапазона ${profile.areaMin}–${profile.areaMax} м².`);
+    }
+    if (monthly > profile.budget) {
+      reasons.push(`Ежемесячные расходы выше бюджета на ${money(monthly - profile.budget)}.`);
+    }
+    if (profile.power > 0 && object.power !== null && object.power < profile.power) {
+      reasons.push(`Недостаточно мощности. Нужно от ${profile.power} кВт.`);
+    }
+    if (reasons.length) return { object, monthly, group: 'excluded', reasons };
+
+    if (profile.power > 0 && object.power === null) {
+      reasons.push(`Подтвердите доступную мощность от ${profile.power} кВт.`);
+      return { object, monthly, group: 'clarify', reasons };
+    }
+
+    reasons.push('В пределах бюджета и площади. Обязательные условия выполнены.');
+    const wishMet = !profile.wish || object.wishes.includes(profile.wish);
+    if (profile.wish) {
+      reasons.push(`${wishLabels[profile.wish][wishMet ? 'yes' : 'no']}.`);
+    }
+    // В жёстких границах B, A и T из M12 дают 90 баллов. W добавляет до 10.
+    return { object, monthly, group: 'recommended', score: wishMet ? 100 : 90, reasons };
+  }
+
+  function cardElement({ object, monthly, score, reasons }) {
+    const item = document.createElement('li');
+    item.className = 'demo-property';
+
+    const header = document.createElement('div');
+    header.className = 'demo-property-head';
+    const name = document.createElement('strong');
+    name.textContent = object.name;
+    header.append(name);
+    if (score !== undefined) {
+      const rating = document.createElement('span');
+      rating.className = 'demo-rating';
+      rating.textContent = `${score} из 100`;
+      header.append(rating);
+    }
+
+    const metrics = document.createElement('p');
+    metrics.className = 'demo-property-metrics';
+    const power = object.power === null ? 'мощность не указана' : `${object.power} кВт`;
+    metrics.textContent = `${object.area} м² · ${power} · ${money(monthly)}/мес.`;
+
+    const charges = document.createElement('p');
+    charges.className = 'demo-muted';
+    charges.textContent = `Аренда ${money(object.rent)} + платежи ${money(object.fees)}`;
+
+    const explanation = document.createElement('p');
+    explanation.className = 'demo-property-reasons';
+    explanation.textContent = reasons.join(' ');
+    item.append(header, metrics, charges, explanation);
+    return item;
+  }
+
+  function showResults(profile) {
+    const groups = { recommended: [], clarify: [], excluded: [] };
+    for (const object of premises) {
+      const result = assessPremises(object, profile);
+      groups[result.group].push(result);
+    }
+    groups.recommended.sort((first, second) => second.score - first.score);
+    const top = groups.recommended.slice(0, 5);
+    byId('demo-recommended').replaceChildren(...top.map(cardElement));
+    byId('demo-results-summary').textContent = `Подходящих помещений: ${groups.recommended.length}`;
+    byId('demo-results-summary').hidden = !top.length;
+    byId('demo-no-match').hidden = top.length > 0;
+    byId('demo-clarify-list').replaceChildren(...groups.clarify.map(cardElement));
+    byId('demo-clarify').hidden = groups.clarify.length === 0;
+    byId('demo-excluded-list').replaceChildren(...groups.excluded.map(cardElement));
+    byId('demo-excluded-count').textContent = `(${groups.excluded.length})`;
+    byId('demo-excluded').hidden = groups.excluded.length === 0;
+    byId('demo-excluded').open = false;
+    byId('demo-empty').hidden = true;
+    byId('demo-results-content').hidden = false;
+    byId('demo-results-title').focus();
+  }
+
+  const form = byId('demo-profile');
+  const fields = form.elements;
+  function clearResults() {
+    fields.areaMax.setCustomValidity('');
+    byId('demo-results-content').hidden = true;
+    byId('demo-empty').hidden = false;
+  }
+
+  form.addEventListener('input', clearResults);
+  byId('demo-example').addEventListener('click', () => {
+    fields.format.value ||= 'office';
+    const { budget, areaMin, areaMax, power, wish } = formats[fields.format.value];
+    fields.budget.value = budget;
+    fields.areaMin.value = areaMin;
+    fields.areaMax.value = areaMax;
+    fields.power.value = power;
+    fields.wish.value = wish;
+    clearResults();
+    fields.format.focus();
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const areaMin = fields.areaMin.valueAsNumber;
+    const areaMax = fields.areaMax.valueAsNumber;
+    if (areaMax < areaMin) {
+      fields.areaMax.setCustomValidity('Верхняя граница площади должна быть не меньше нижней.');
+      fields.areaMax.reportValidity();
+      return;
+    }
+    showResults({
+      use: formats[fields.format.value].use,
+      budget: fields.budget.valueAsNumber,
+      areaMin,
+      areaMax,
+      power: fields.power.valueAsNumber,
+      wish: fields.wish.value
+    });
+  });
+  form.hidden = false;
+}
+
+initDemo();
