@@ -17,20 +17,20 @@ window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if
 function initDemo() {
   const examples = {
     warehouse: {
-      district: 'Кировский', budgetMin: 150000, budgetMax: 290000, areaMin: 300, areaMax: 750,
-      powerMin: 25, powerMax: 70, floorMin: 1, floorMax: 1, extras: ['parking', 'entrance']
+      district: 'Кировский', budget: '200000:300000', area: '500:750', power: '40:60', floor: '1:1',
+      extras: ['parking', 'entrance']
     },
     retail: {
-      district: 'Центральный', budgetMin: 70000, budgetMax: 155000, areaMin: 45, areaMax: 110,
-      powerMin: 12, powerMax: 30, floorMin: 1, floorMax: 1, extras: ['entrance', 'water']
+      district: 'Центральный', budget: '100000:150000', area: '75:120', power: '20:30', floor: '1:1',
+      extras: ['entrance', 'water']
     },
     bakery: {
-      district: 'Октябрьский', budgetMin: 100000, budgetMax: 190000, areaMin: 65, areaMax: 125,
-      powerMin: 25, powerMax: 55, floorMin: 1, floorMax: 1, extras: ['entrance', 'water', 'heating']
+      district: 'Октябрьский', budget: '150000:200000', area: '75:120', power: '40:60', floor: '1:1',
+      extras: ['entrance', 'water', 'heating']
     },
     office: {
-      district: 'Центральный', budgetMin: 45000, budgetMax: 115000, areaMin: 30, areaMax: 85,
-      powerMin: 5, powerMax: 20, floorMin: 2, floorMax: 5, extras: ['heating']
+      district: 'Центральный', budget: '50000:100000', area: '50:75', power: '10:20', floor: '2:5',
+      extras: ['heating']
     }
   };
 
@@ -182,7 +182,6 @@ function initDemo() {
   const rangeNames = Object.keys(ranges);
 
   function clearResults() {
-    for (const name of rangeNames) fields[`${name}Max`].setCustomValidity('');
     byId('demo-results-content').hidden = true;
     byId('demo-empty').hidden = false;
   }
@@ -199,18 +198,10 @@ function initDemo() {
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const requestedRanges = {};
-    for (const name of rangeNames) {
-      const lower = fields[`${name}Min`].valueAsNumber;
-      const upper = fields[`${name}Max`].valueAsNumber;
-      if (lower > upper) {
-        const input = fields[`${name}Max`];
-        input.setCustomValidity('Верхняя граница должна быть не меньше нижней.');
-        input.reportValidity();
-        return;
-      }
-      requestedRanges[name] = { min: Number.isNaN(lower) ? null : lower, max: Number.isNaN(upper) ? null : upper };
-    }
+    const requestedRanges = Object.fromEntries(rangeNames.map(name => {
+      const [lower = '', upper = ''] = fields[name].value.split(':');
+      return [name, { min: lower === '' ? null : Number(lower), max: upper === '' ? null : Number(upper) }];
+    }));
     showResults(fields.format.value, {
       district: fields.district.value,
       ranges: requestedRanges,

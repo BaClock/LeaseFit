@@ -164,7 +164,6 @@
 }
 
 .demo-field,
-.demo-range,
 .demo-extra {
   min-width: 0;
   font-size: .875rem;
@@ -176,35 +175,21 @@
   gap: .4rem;
 }
 
-.demo-range,
 .demo-extra {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.demo-range legend,
 .demo-extra legend {
   margin-bottom: .4rem;
   padding: 0;
 }
 
-.demo-range-note {
-  margin: 0;
-}
-
-.demo-range-inputs,
 .demo-extra-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem .75rem;
-}
-
-.demo-range-inputs label {
-  display: grid;
-  gap: .25rem;
-  color: var(--muted);
-  font-weight: 400;
 }
 
 .demo-extra-options label {
@@ -223,7 +208,6 @@
   accent-color: var(--blue);
 }
 
-.demo-range-inputs input,
 .demo-field select {
   width: 100%;
   min-width: 0;
