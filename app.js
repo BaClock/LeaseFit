@@ -15,43 +15,127 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && !b
 window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
 function initDemo() {
-  const examples = {
+  const scenarios = {
     'warehouse-heated': {
-      format: 'warehouse', district: 'Кировский', budget: '300000:500000',
-      area: '500:750', power: '40:60', floor: '1:1', extras: ['parking', 'entrance', 'heating']
+      format: 'warehouse',
+      budget: [300000, 500000],
+      area: [500, 750], power: [40, 60], floor: [1, 1],
+      extras: ['parking', 'entrance', 'heating'],
+      premises: [
+        { name: 'Тёплый склад на промплощадке', area: 560, rentRate: 510, feesRate: 70, power: 50, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
+        { name: 'Отапливаемый ангар', area: 640, rentRate: 490, feesRate: 80, power: 36, floor: 1, extras: ['parking', 'entrance', 'heating'] },
+        { name: 'Малый холодный склад', area: 232, rentRate: 450, feesRate: 40, power: 15, floor: 1, extras: ['entrance'] }
+      ]
     },
     'warehouse-compact': {
-      format: 'warehouse', district: 'Ленинский', budget: '150000:200000',
-      area: '200:350', power: '20:30', floor: '1:1', extras: ['entrance', 'heating']
+      format: 'warehouse',
+      budget: [150000, 200000],
+      area: [200, 350], power: [20, 30], floor: [1, 1],
+      extras: ['entrance', 'heating'],
+      premises: [
+        { name: 'Склад с пандусом', area: 312, rentRate: 500, feesRate: 60, power: 30, floor: 1, extras: ['parking', 'entrance', 'heating'] },
+        { name: 'Склад с отдельными воротами', area: 338, rentRate: 505, feesRate: 60, power: 19, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
+        { name: 'Крупный складской блок', area: 710, rentRate: 480, feesRate: 60, power: 65, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] }
+      ]
     },
     'warehouse-powered': {
-      format: 'warehouse', district: '', budget: '200000:300000',
-      area: '350:500', power: '80:100', floor: '', extras: ['entrance', 'water', 'heating']
+      format: 'warehouse',
+      budget: [200000, 300000],
+      area: [350, 500], power: [80, 100], floor: [null, null],
+      extras: ['entrance', 'water', 'heating'],
+      premises: [
+        { name: 'Тёплый склад с мощностью 100 кВт', area: 460, rentRate: 500, feesRate: 65, power: 100, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
+        { name: 'Производственно-складской блок', area: 480, rentRate: 500, feesRate: 70, power: 75, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Склад под сезонное хранение', area: 248, rentRate: 455, feesRate: 40, power: 15, floor: 1, extras: ['entrance'] }
+      ]
     },
     'retail-central': {
-      format: 'retail', district: 'Центральный', budget: '150000:200000',
-      area: '75:120', power: '20:30', floor: '1:1', extras: ['entrance', 'water', 'heating']
+      format: 'retail',
+      budget: [150000, 200000],
+      area: [75, 120], power: [20, 30], floor: [1, 1],
+      extras: ['entrance', 'water', 'heating'],
+      premises: [
+        { name: 'Торговый блок с фасадным входом', area: 91, rentRate: 1800, feesRate: 150, power: 25, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
+        { name: 'Магазин на углу квартала', area: 102, rentRate: 1800, feesRate: 150, power: null, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Павильон в торговой галерее', area: 38, rentRate: 2500, feesRate: 200, power: 8, floor: 2, extras: ['heating'] }
+      ]
     },
     'retail-neighborhood': {
-      format: 'retail', district: 'Калининский', budget: '50000:100000',
-      area: '50:75', power: '10:20', floor: '1:1', extras: ['parking', 'entrance', 'water', 'heating']
+      format: 'retail',
+      budget: [50000, 100000],
+      area: [50, 75], power: [10, 20], floor: [1, 1],
+      extras: ['parking', 'entrance', 'water', 'heating'],
+      premises: [
+        { name: 'Магазин с парковкой у дома', area: 64, rentRate: 1200, feesRate: 120, power: 15, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
+        { name: 'Торговый блок у остановки', area: 69, rentRate: 1280, feesRate: 160, power: 18, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Торговый зал с подсобкой', area: 143, rentRate: 1200, feesRate: 120, power: 32, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] }
+      ]
     },
     'bakery-production': {
-      format: 'bakery', district: 'Октябрьский', budget: '150000:200000',
-      area: '75:120', power: '40:60', floor: '1:1', extras: ['entrance', 'water', 'heating']
+      format: 'bakery',
+      budget: [150000, 200000],
+      area: [75, 120], power: [40, 60], floor: [1, 1],
+      extras: ['entrance', 'water', 'heating'],
+      premises: [
+        { name: 'Помещение с отдельной вытяжкой', area: 98, rentRate: 1630, feesRate: 180, power: 50, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Блок в пристройке жилого дома', area: 111, rentRate: 1600, feesRate: 200, power: 35, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Подвальная кухня', area: 64, rentRate: 1300, feesRate: 200, power: 12, floor: -1, extras: ['water', 'heating'] }
+      ]
     },
     'bakery-takeout': {
-      format: 'bakery', district: 'Дзержинский', budget: '100000:150000',
-      area: '50:75', power: '20:30', floor: '1:1', extras: ['entrance', 'water', 'heating']
+      format: 'bakery',
+      budget: [100000, 150000],
+      area: [50, 75], power: [20, 30], floor: [1, 1],
+      extras: ['entrance', 'water', 'heating'],
+      premises: [
+        { name: 'Небольшой цех с окном выдачи', area: 62, rentRate: 1800, feesRate: 200, power: 30, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Помещение с бывшей кофейней', area: 69, rentRate: 1650, feesRate: 200, power: null, floor: 1, extras: ['entrance', 'water', 'heating'] },
+        { name: 'Большой зал с кухней', area: 133, rentRate: 1800, feesRate: 240, power: 55, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] }
+      ]
     },
-    'office-central': {
-      format: 'office', district: 'Центральный', budget: '50000:100000',
-      area: '50:75', power: '10:20', floor: '2:5', extras: ['heating']
+    'office-team': {
+      format: 'office',
+      budget: [50000, 100000],
+      area: [50, 75], power: [10, 20], floor: [2, 5],
+      extras: ['heating'],
+      premises: [
+        { name: 'Офис с переговорной', area: 58, rentRate: 1150, feesRate: 200, power: 12, floor: 4, extras: ['heating'] },
+        { name: 'Офис с кабинетной планировкой', area: 66, rentRate: 1200, feesRate: 200, power: 15, floor: 6, extras: ['water', 'heating'] },
+        { name: 'Офисный блок на этаже', area: 142, rentRate: 1500, feesRate: 200, power: 35, floor: 9, extras: ['parking', 'water', 'heating'] }
+      ]
     },
     'office-client': {
-      format: 'office', district: 'Дзержинский', budget: ':50000',
-      area: '30:50', power: ':10', floor: '1:2', extras: ['parking', 'heating']
+      format: 'office',
+      budget: [null, 50000],
+      area: [30, 50], power: [null, 10], floor: [1, 2],
+      extras: ['parking', 'heating'],
+      premises: [
+        { name: 'Кабинет с гостевой парковкой', area: 44, rentRate: 750, feesRate: 120, power: 7, floor: 2, extras: ['parking', 'heating'] },
+        { name: 'Офис над входной группой', area: 48, rentRate: 800, feesRate: 120, power: 8, floor: 3, extras: ['parking', 'heating'] },
+        { name: 'Офис с несколькими кабинетами', area: 87, rentRate: 950, feesRate: 150, power: 16, floor: 4, extras: ['parking', 'water', 'heating'] }
+      ]
+    },
+    'office-reception': {
+      format: 'office',
+      budget: [100000, 150000],
+      area: [75, 120], power: [10, 20], floor: [1, 1],
+      extras: ['parking', 'entrance', 'heating'],
+      premises: [
+        { name: 'Офис с отдельным входом и зоной ожидания', area: 86, rentRate: 1320, feesRate: 180, power: 15, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
+        { name: 'Офис с приёмной у пешеходной улицы', area: 98, rentRate: 1300, feesRate: 175, power: 18, floor: 1, extras: ['entrance', 'heating'] },
+        { name: 'Офисный блок на третьем этаже', area: 123, rentRate: 1200, feesRate: 150, power: 25, floor: 3, extras: ['parking', 'heating'] }
+      ]
     }
+  };
+
+  // Варианты вымышленных помещений по районам. Поправки нужны для различия тестовых карточек.
+  const districts = {
+    'Дзержинский': { areaOffset: -1, rates: { warehouse: 1.04, retail: 0.98, bakery: 0.99, office: 0.96 } },
+    'Калининский': { areaOffset: 1, rates: { warehouse: 0.99, retail: 0.97, bakery: 0.97, office: 0.98 } },
+    'Кировский': { areaOffset: 0, rates: { warehouse: 1, retail: 0.94, bakery: 0.94, office: 0.93 } },
+    'Ленинский': { areaOffset: 2, rates: { warehouse: 0.96, retail: 0.95, bakery: 0.96, office: 0.95 } },
+    'Октябрьский': { areaOffset: -2, rates: { warehouse: 1.02, retail: 1.01, bakery: 1.01, office: 1.02 } },
+    'Центральный': { areaOffset: 3, rates: { warehouse: 1.1, retail: 1.09, bakery: 1.08, office: 1.1 } }
   };
 
   const extraLabels = {
@@ -59,49 +143,6 @@ function initDemo() {
     entrance: 'отдельный вход',
     water: 'водоснабжение',
     heating: 'отопление'
-  };
-
-  // Вымышленные объекты. Ставки и характеристики сверены с примерами рынка в README.
-  const catalog = {
-    warehouse: [
-      { name: 'Тёплый склад на промплощадке', district: 'Кировский', area: 560, rent: 285600, fees: 39200, power: 50, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Отапливаемый ангар', district: 'Кировский', area: 640, rent: 313600, fees: 51200, power: 36, floor: 1, extras: ['parking', 'entrance', 'heating'] },
-      { name: 'Малый холодный склад', district: 'Кировский', area: 232, rent: 104400, fees: 9280, power: 15, floor: 1, extras: ['entrance'] },
-      { name: 'Склад с пандусом', district: 'Ленинский', area: 312, rent: 156000, fees: 18720, power: 30, floor: 1, extras: ['parking', 'entrance', 'heating'] },
-      { name: 'Склад с отдельными воротами', district: 'Ленинский', area: 338, rent: 185900, fees: 20280, power: 25, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Крупный складской блок', district: 'Ленинский', area: 710, rent: 340800, fees: 42600, power: 65, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Тёплый склад с мощностью 100 кВт', district: 'Кировский', area: 460, rent: 239200, fees: 32200, power: 100, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Производственно-складской блок', district: 'Ленинский', area: 480, rent: 240000, fees: 33600, power: 75, floor: 1, extras: ['entrance', 'water', 'heating'] },
-      { name: 'Склад с зоной разгрузки', district: 'Калининский', area: 485, rent: 242500, fees: 33950, power: 40, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] }
-    ],
-    retail: [
-      { name: 'Торговый блок с фасадным входом', district: 'Центральный', area: 91, rent: 163800, fees: 13650, power: 25, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Магазин на углу квартала', district: 'Центральный', area: 102, rent: 183600, fees: 15300, power: null, floor: 1, extras: ['entrance', 'water', 'heating'] },
-      { name: 'Павильон в торговой галерее', district: 'Центральный', area: 38, rent: 95000, fees: 7600, power: 8, floor: 2, extras: ['heating'] },
-      { name: 'Магазин с парковкой у дома', district: 'Калининский', area: 64, rent: 76800, fees: 7680, power: 15, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Торговый блок на первой линии', district: 'Калининский', area: 69, rent: 89700, fees: 12420, power: 18, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Торговый зал с подсобкой', district: 'Калининский', area: 143, rent: 171600, fees: 17160, power: 32, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Торговый блок в жилом квартале', district: 'Дзержинский', area: 59, rent: 76700, fees: 9440, power: 15, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] }
-    ],
-    bakery: [
-      { name: 'Помещение с отдельной вытяжкой', district: 'Октябрьский', area: 98, rent: 166600, fees: 19600, power: 50, floor: 1, extras: ['entrance', 'water', 'heating'] },
-      { name: 'Блок в пристройке жилого дома', district: 'Октябрьский', area: 111, rent: 177600, fees: 22200, power: 35, floor: 1, extras: ['entrance', 'water', 'heating'] },
-      { name: 'Подвальная кухня', district: 'Октябрьский', area: 64, rent: 83200, fees: 12800, power: 12, floor: -1, extras: ['water', 'heating'] },
-      { name: 'Небольшой цех с окном выдачи', district: 'Дзержинский', area: 62, rent: 111600, fees: 12400, power: 30, floor: 1, extras: ['entrance', 'water', 'heating'] },
-      { name: 'Помещение с бывшей кофейней', district: 'Дзержинский', area: 69, rent: 113850, fees: 13800, power: null, floor: 1, extras: ['entrance', 'water', 'heating'] },
-      { name: 'Большой зал с кухней', district: 'Дзержинский', area: 133, rent: 239400, fees: 31920, power: 55, floor: 1, extras: ['parking', 'entrance', 'water', 'heating'] },
-      { name: 'Помещение под кафе в центре', district: 'Центральный', area: 118, rent: 224200, fees: 24780, power: 55, floor: 1, extras: ['entrance', 'water', 'heating'] }
-    ],
-    office: [
-      { name: 'Офис с переговорной', district: 'Центральный', area: 58, rent: 66700, fees: 11600, power: 12, floor: 4, extras: ['heating'] },
-      { name: 'Офис с кабинетной планировкой', district: 'Центральный', area: 66, rent: 79200, fees: 13200, power: 15, floor: 6, extras: ['water', 'heating'] },
-      { name: 'Офисный блок на этаже', district: 'Центральный', area: 142, rent: 213000, fees: 28400, power: 35, floor: 9, extras: ['parking', 'water', 'heating'] },
-      { name: 'Кабинет с гостевой парковкой', district: 'Дзержинский', area: 44, rent: 33000, fees: 5280, power: 7, floor: 2, extras: ['parking', 'heating'] },
-      { name: 'Офис над входной группой', district: 'Дзержинский', area: 48, rent: 38400, fees: 5760, power: 8, floor: 3, extras: ['parking', 'heating'] },
-      { name: 'Офис с несколькими кабинетами', district: 'Дзержинский', area: 87, rent: 82650, fees: 13050, power: 16, floor: 4, extras: ['parking', 'water', 'heating'] },
-      { name: 'Кабинет с зоной ожидания', district: 'Дзержинский', area: 46, rent: 47840, fees: 6440, power: 8, floor: 4, extras: ['parking', 'heating'] },
-      { name: 'Кабинет в деловом корпусе', district: 'Ленинский', area: 45, rent: 34200, fees: 5400, power: 9, floor: 2, extras: ['parking', 'heating'] }
-    ]
   };
 
   const numberFormat = new Intl.NumberFormat('ru-RU');
@@ -192,65 +233,89 @@ function initDemo() {
     return item;
   }
 
-  function showResults(format, profile) {
+  function scenarioProfile(scenario, district) {
+    return {
+      district,
+      extras: scenario.extras,
+      ranges: Object.fromEntries(Object.keys(ranges).map(name => {
+        const [min, max] = scenario[name];
+        return [name, { min, max }];
+      }))
+    };
+  }
+
+  function scenarioPremises(scenario, district) {
+    const availableDistricts = district ? [[district, districts[district]]] : Object.entries(districts);
+    return availableDistricts.flatMap(([name, location]) =>
+      scenario.premises.map(({ area: baseArea, rentRate, feesRate, ...premise }) => {
+        const area = baseArea + location.areaOffset;
+        return {
+          ...premise,
+          district: name,
+          area,
+          rent: Math.round(area * rentRate * location.rates[scenario.format] / 100) * 100,
+          fees: Math.round(area * feesRate / 100) * 100
+        };
+      })
+    );
+  }
+
+  function showResults(scenario, district) {
+    const profile = scenarioProfile(scenario, district);
     const byFit = (first, second) => first.tier - second.tier || second.points - first.points || first.monthly - second.monthly;
-    const ranked = catalog[format].map(object => assessPremises(object, profile)).sort(byFit);
-    // Сравниваем с самым слабым из неподходящих объектов выбранного района, если он есть.
+    const ranked = scenarioPremises(scenario, district).map(object => assessPremises(object, profile)).sort(byFit);
     const recommended = ranked.find(result => result.tier === 0);
     const close = ranked.find(result => result.tier === 1);
-    const rejected = ranked.filter(result => result.tier === 2);
-    const localRejected = rejected.filter(result => result.object.district === profile.district);
-    const unsuitable = localRejected.at(-1) ?? rejected.at(-1);
+    const last = ranked.at(-1);
+    const unsuitable = last?.tier === 2 ? last : undefined;
     const selected = [recommended, close, unsuitable].filter(Boolean);
-    selected.push(...ranked.filter(result => !selected.includes(result)).slice(0, 3 - selected.length));
-    selected.sort(byFit);
     byId('demo-top').replaceChildren(...selected.map(cardElement));
-    const notes = ['Топ-3 по вашей бизнес-карточке.'];
-    if (!recommended) notes.push('Точного совпадения в тестовом каталоге нет.');
-    if (!close) notes.push('Близких вариантов нет.');
-    if (!unsuitable) notes.push('Существенных расхождений в тестовом каталоге нет.');
-    byId('demo-results-summary').textContent = notes.join(' ');
+    byId('demo-results-summary').textContent = district
+      ? `Три варианта · ${district} район`
+      : 'Три варианта по районам Новосибирска';
     byId('demo-empty').hidden = true;
     byId('demo-results-content').hidden = false;
     byId('demo-results-title').focus();
   }
 
-  const form = byId('demo-profile');
-  const fields = form.elements;
-  const extraFields = Array.from(form.querySelectorAll('[name="extras"]'));
-  const rangeNames = Object.keys(ranges);
-
-  function clearResults() {
-    byId('demo-results-content').hidden = true;
-    byId('demo-empty').hidden = false;
+  function rangeText(name, { min, max }) {
+    if (name === 'floor') {
+      if (min === null) return 'Любой этаж';
+      return min === max ? `${min}-й этаж` : `${min}–${max}-й этажи`;
+    }
+    const format = ranges[name].format;
+    const unit = name === 'budget' ? '/мес.' : '';
+    if (min === null) return `До ${format(max)}${unit}`;
+    return `${numberFormat.format(min)}–${format(max)}${unit}`;
   }
 
-  form.addEventListener('input', event => {
-    if (event.target === fields.scenario) {
-      const example = examples[fields.scenario.value];
-      if (example) {
-        const { extras, ...values } = example;
-        for (const [name, value] of Object.entries(values)) fields[name].value = value;
-        for (const field of extraFields) field.checked = extras.includes(field.value);
-      }
-    } else {
-      fields.scenario.value = '';
+  function renderScenario(scenario, summary) {
+    summary.hidden = !scenario;
+    if (!scenario) return;
+
+    const profile = scenarioProfile(scenario, '');
+    for (const [name, range] of Object.entries(profile.ranges)) {
+      summary.querySelector(`[data-criterion="${name}"]`).textContent = rangeText(name, range);
     }
-    clearResults();
+    summary.querySelector('[data-criterion="extras"]').textContent = scenario.extras.map(key => extraLabels[key]).join(', ');
+  }
+
+  const form = byId('demo-profile');
+  const fields = form.elements;
+  const summary = byId('demo-scenario-summary');
+
+  form.addEventListener('change', () => {
+    renderScenario(scenarios[fields.scenario.value], summary);
+    byId('demo-results-content').hidden = true;
+    byId('demo-empty').hidden = false;
   });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const requestedRanges = Object.fromEntries(rangeNames.map(name => {
-      const [lower = '', upper = ''] = fields[name].value.split(':');
-      return [name, { min: lower === '' ? null : Number(lower), max: upper === '' ? null : Number(upper) }];
-    }));
-    showResults(fields.format.value, {
-      district: fields.district.value,
-      ranges: requestedRanges,
-      extras: extraFields.filter(field => field.checked).map(field => field.value)
-    });
+    showResults(scenarios[fields.scenario.value], fields.district.value);
   });
+
+  renderScenario(scenarios[fields.scenario.value], summary);
   form.hidden = false;
 }
 

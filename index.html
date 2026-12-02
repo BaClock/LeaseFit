@@ -74,7 +74,7 @@
     <section class="section container demo-section" id="demo">
       <div class="demo-intro">
         <div><p class="eyebrow">03 / Посмотрите на примере</p><h2>От бизнес-карточки<br><span>к подборке помещений.</span></h2></div>
-        <p>Укажите условия бизнеса и сравните три помещения. У каждого будет рейтинг соответствия и короткое объяснение.</p>
+        <p>Выберите готовый сценарий и район. LeaseFit сравнит три помещения и объяснит, насколько каждое подходит.</p>
       </div>
       <div class="demo-shell">
         <div class="demo-toolbar">
@@ -87,35 +87,26 @@
             <div class="demo-fields">
               <div class="demo-field">
                 <label for="demo-scenario">Готовый сценарий</label>
-                <select id="demo-scenario" name="scenario">
-                  <option value="">Заполнить карточку вручную</option>
+                <select id="demo-scenario" name="scenario" required>
+                  <option value="">Выберите сценарий</option>
                   <optgroup label="Склады">
-                    <option value="warehouse-heated">Тёплый склад в Кировском</option>
-                    <option value="warehouse-compact">Компактный склад в Ленинском</option>
+                    <option value="warehouse-heated">Тёплый склад</option>
+                    <option value="warehouse-compact">Компактный склад</option>
                     <option value="warehouse-powered">Склад с высокой мощностью</option>
                   </optgroup>
                   <optgroup label="Магазин">
-                    <option value="retail-central">Магазин в центре</option>
-                    <option value="retail-neighborhood">Магазин в жилом районе</option>
+                    <option value="retail-central">Магазин на первой линии</option>
+                    <option value="retail-neighborhood">Магазин у дома</option>
                   </optgroup>
                   <optgroup label="Пекарня / малый общепит">
                     <option value="bakery-production">Пекарня с производством</option>
                     <option value="bakery-takeout">Пекарня навынос</option>
                   </optgroup>
                   <optgroup label="Офис">
-                    <option value="office-central">Офис для команды в центре</option>
-                    <option value="office-client">Кабинет рядом с клиентами</option>
+                    <option value="office-team">Офис для команды</option>
+                    <option value="office-client">Небольшой офис с парковкой</option>
+                    <option value="office-reception">Офис для приёма клиентов</option>
                   </optgroup>
-                </select>
-              </div>
-              <div class="demo-field">
-                <label for="demo-format">Формат бизнеса</label>
-                <select id="demo-format" name="format" required>
-                  <option value="">Выберите формат</option>
-                  <option value="warehouse">Склады</option>
-                  <option value="retail">Магазин</option>
-                  <option value="bakery">Пекарня / малый общепит</option>
-                  <option value="office">Офис</option>
                 </select>
               </div>
               <div class="demo-field">
@@ -130,71 +121,16 @@
                   <option>Центральный</option>
                 </select>
               </div>
-              <div class="demo-field">
-                <label for="demo-budget">Бюджет, ₽/мес.</label>
-                <select id="demo-budget" name="budget">
-                  <option value="">Любой бюджет</option>
-                  <option value=":50000">До 50 000 ₽</option>
-                  <option value="50000:100000">50 000–100 000 ₽</option>
-                  <option value="100000:150000">100 000–150 000 ₽</option>
-                  <option value="150000:200000">150 000–200 000 ₽</option>
-                  <option value="200000:300000">200 000–300 000 ₽</option>
-                  <option value="300000:500000">300 000–500 000 ₽</option>
-                  <option value="500000:">От 500 000 ₽</option>
-                </select>
-              </div>
-              <div class="demo-field">
-                <label for="demo-area">Площадь, м²</label>
-                <select id="demo-area" name="area">
-                  <option value="">Любая площадь</option>
-                  <option value=":30">До 30 м²</option>
-                  <option value="30:50">30–50 м²</option>
-                  <option value="50:75">50–75 м²</option>
-                  <option value="75:120">75–120 м²</option>
-                  <option value="120:200">120–200 м²</option>
-                  <option value="200:350">200–350 м²</option>
-                  <option value="350:500">350–500 м²</option>
-                  <option value="500:750">500–750 м²</option>
-                  <option value="750:1000">750–1 000 м²</option>
-                  <option value="1000:">От 1 000 м²</option>
-                </select>
-              </div>
-              <div class="demo-field">
-                <label for="demo-power">Мощность, кВт</label>
-                <select id="demo-power" name="power">
-                  <option value="">Любая мощность</option>
-                  <option value=":10">До 10 кВт</option>
-                  <option value="10:20">10–20 кВт</option>
-                  <option value="20:30">20–30 кВт</option>
-                  <option value="30:40">30–40 кВт</option>
-                  <option value="40:60">40–60 кВт</option>
-                  <option value="60:80">60–80 кВт</option>
-                  <option value="80:100">80–100 кВт</option>
-                  <option value="100:">От 100 кВт</option>
-                </select>
-              </div>
-              <div class="demo-field">
-                <label for="demo-floor">Этаж</label>
-                <select id="demo-floor" name="floor">
-                  <option value="">Любой этаж</option>
-                  <option value=":-1">Подвал</option>
-                  <option value="0:0">Цоколь</option>
-                  <option value="1:1">1-й этаж</option>
-                  <option value="1:2">1–2-й этажи</option>
-                  <option value="2:5">2–5-й этажи</option>
-                  <option value="6:10">6–10-й этажи</option>
-                  <option value="11:">11-й этаж и выше</option>
-                </select>
-              </div>
-              <fieldset class="demo-extra">
-                <legend>Дополнительные параметры</legend>
-                <div class="demo-extra-options">
-                  <label><input type="checkbox" name="extras" value="parking"> Парковка</label>
-                  <label><input type="checkbox" name="extras" value="entrance"> Отдельный вход</label>
-                  <label><input type="checkbox" name="extras" value="water"> Водоснабжение</label>
-                  <label><input type="checkbox" name="extras" value="heating"> Отопление</label>
-                </div>
-              </fieldset>
+            </div>
+            <div class="demo-scenario-summary" id="demo-scenario-summary" hidden>
+              <h4>Условия сценария</h4>
+              <dl class="demo-criteria">
+                <div><dt>Бюджет в месяц</dt><dd data-criterion="budget"></dd></div>
+                <div><dt>Площадь</dt><dd data-criterion="area"></dd></div>
+                <div><dt>Мощность</dt><dd data-criterion="power"></dd></div>
+                <div><dt>Этаж</dt><dd data-criterion="floor"></dd></div>
+                <div><dt>Доппараметры</dt><dd data-criterion="extras"></dd></div>
+              </dl>
             </div>
             <div class="demo-form-actions">
               <button type="submit" class="button primary">Подобрать помещения</button>
@@ -204,7 +140,7 @@
             <h3 id="demo-results-title" tabindex="-1">Результаты подбора</h3>
             <div class="demo-empty" id="demo-empty">
               <span class="demo-empty-icon" aria-hidden="true"><svg><use href="#building"/></svg></span>
-              <p>Заполните бизнес-карточку, чтобы увидеть рейтинг помещений и причины подбора.</p>
+              <p>Выберите сценарий и нажмите «Подобрать помещения», чтобы увидеть рейтинг и причины подбора.</p>
             </div>
             <div id="demo-results-content" hidden>
               <p class="demo-muted" id="demo-results-summary"></p>
