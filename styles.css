@@ -792,8 +792,8 @@ h2 span { color: var(--blue); }
   display: grid;
   align-items: center;
   padding: clamp(2.4rem, 6vw, 4.65rem) max(var(--gutter), (100% - var(--measure)) / 2);
-  background: radial-gradient(ellipse at 82% 50%, #1d487b 0%, transparent 56%), linear-gradient(125deg, #08172e, #102743);
-  color: var(--white);
+  background: linear-gradient(112deg, #ecf4ff, #dceaff);
+  color: var(--ink);
 }
 
 .contact-content {
@@ -802,17 +802,17 @@ h2 span { color: var(--blue); }
   max-width: 38rem;
 }
 
-.contact-content .eyebrow { color: var(--sky); }
+.contact-content .eyebrow { color: #0061dc; }
 
 .contact-content p:not(.eyebrow) {
   margin: .85rem 0 1.2rem;
-  color: #d5e2f6;
+  color: var(--muted);
 }
 
 .contact-handle {
   display: inline-block;
   margin-left: .55rem;
-  color: #bdd2ef;
+  color: var(--muted);
   font-size: .875rem;
 }
 
@@ -831,12 +831,12 @@ h2 span { color: var(--blue); }
 .contact-orbit span {
   position: absolute;
   inset: 0;
-  border: 1px solid #87b6f043;
+  border: 1px solid #0061dc26;
   border-radius: 50%;
 }
 
 .contact-orbit span:nth-child(2) { inset: 12%; }
-.contact-orbit span:nth-child(3) { inset: 25%; background: #94beff17; }
+.contact-orbit span:nth-child(3) { inset: 25%; background: #0061dc0d; }
 
 .contact-emblem {
   position: relative;
