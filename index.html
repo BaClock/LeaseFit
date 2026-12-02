@@ -86,6 +86,29 @@
             <h3 id="demo-profile-title">Бизнес-карточка</h3>
             <div class="demo-fields">
               <div class="demo-field">
+                <label for="demo-scenario">Готовый сценарий</label>
+                <select id="demo-scenario" name="scenario">
+                  <option value="">Заполнить карточку вручную</option>
+                  <optgroup label="Склады">
+                    <option value="warehouse-heated">Тёплый склад в Кировском</option>
+                    <option value="warehouse-compact">Компактный склад в Ленинском</option>
+                    <option value="warehouse-powered">Склад с высокой мощностью</option>
+                  </optgroup>
+                  <optgroup label="Магазин">
+                    <option value="retail-central">Магазин в центре</option>
+                    <option value="retail-neighborhood">Магазин в жилом районе</option>
+                  </optgroup>
+                  <optgroup label="Пекарня / малый общепит">
+                    <option value="bakery-production">Пекарня с производством</option>
+                    <option value="bakery-takeout">Пекарня навынос</option>
+                  </optgroup>
+                  <optgroup label="Офис">
+                    <option value="office-central">Офис для команды в центре</option>
+                    <option value="office-client">Кабинет рядом с клиентами</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="demo-field">
                 <label for="demo-format">Формат бизнеса</label>
                 <select id="demo-format" name="format" required>
                   <option value="">Выберите формат</option>
@@ -175,7 +198,6 @@
             </div>
             <div class="demo-form-actions">
               <button type="submit" class="button primary">Подобрать помещения</button>
-              <button type="button" class="demo-example" id="demo-example">Заполнить пример</button>
             </div>
           </form>
           <div class="demo-results">

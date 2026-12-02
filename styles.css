@@ -245,17 +245,6 @@
   font-size: .875rem;
 }
 
-.demo-example {
-  min-height: 2.75rem;
-  padding: .375rem 0;
-  color: #0c4db5;
-  background: transparent;
-  font-size: .875rem;
-  font-weight: 550;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
 .demo-empty {
   display: grid;
   justify-items: start;
