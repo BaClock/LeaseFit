@@ -844,8 +844,7 @@ h2 span { color: var(--blue); }
   height: auto;
   aspect-ratio: 1;
   clip-path: inset(11%);
-  filter: invert(1) hue-rotate(180deg) saturate(1.2);
-  mix-blend-mode: screen;
+  filter: url(#contact-emblem-color);
 }
 
 .footer {
