@@ -17,6 +17,8 @@
   --muted: #4c607a;
   --navy: #08172e;
   --navy-soft: #102a50;
+  --hero-background: radial-gradient(ellipse at 87% 45%, #153b71 0%, transparent 57%),
+    linear-gradient(148deg, #071326, #0b2143);
   --blue: #125ce6;
   --blue-hover: #064bc6;
   --sky: #83baff;
@@ -271,8 +273,7 @@ h2 span { color: var(--blue); }
   align-items: center;
   gap: clamp(1.8rem, 5vw, 4.5rem);
   padding: clamp(3.4rem, 7.3vw, 6.5rem) max(var(--gutter), (100% - var(--measure)) / 2);
-  background: radial-gradient(ellipse at 87% 45%, #153b71 0%, transparent 57%),
-    linear-gradient(148deg, #071326, #0b2143);
+  background: var(--hero-background);
   color: var(--white);
 }
 
@@ -792,8 +793,8 @@ h2 span { color: var(--blue); }
   display: grid;
   align-items: center;
   padding: clamp(2.4rem, 6vw, 4.65rem) max(var(--gutter), (100% - var(--measure)) / 2);
-  background: linear-gradient(112deg, #ecf4ff, #dceaff);
-  color: var(--ink);
+  background: var(--hero-background);
+  color: var(--white);
 }
 
 .contact-content {
@@ -802,17 +803,17 @@ h2 span { color: var(--blue); }
   max-width: 38rem;
 }
 
-.contact-content .eyebrow { color: #0061dc; }
+.contact-content .eyebrow { color: var(--sky); }
 
 .contact-content p:not(.eyebrow) {
   margin: .85rem 0 1.2rem;
-  color: var(--muted);
+  color: #d5e2f6;
 }
 
 .contact-handle {
   display: inline-block;
   margin-left: .55rem;
-  color: var(--muted);
+  color: #bdd2ef;
   font-size: .875rem;
 }
 
@@ -831,12 +832,12 @@ h2 span { color: var(--blue); }
 .contact-orbit span {
   position: absolute;
   inset: 0;
-  border: 1px solid #0061dc26;
+  border: 1px solid #87b6f043;
   border-radius: 50%;
 }
 
 .contact-orbit span:nth-child(2) { inset: 12%; }
-.contact-orbit span:nth-child(3) { inset: 25%; background: #0061dc0d; }
+.contact-orbit span:nth-child(3) { inset: 25%; background: #94beff17; }
 
 .contact-emblem {
   position: relative;
