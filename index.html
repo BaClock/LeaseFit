@@ -51,7 +51,7 @@
       <div class="hero-visual">
         <div class="photo-frame"><img src="assets/architecture.jpg" alt="Светлое современное здание с большими окнами" width="1400" height="933" fetchpriority="high"><div class="photo-label"><span class="live-dot"></span> У каждого бизнеса — свои требования</div><span class="photo-caption">Помещение × Бизнес × Экономика</span></div>
         <div class="floating-tag"><svg><use href="#layers"/></svg> От объекта — к решению</div>
-        <div class="hero-report" aria-label="Учебный пример анализа">
+        <div class="hero-report" aria-label="Тестовый пример анализа">
           <div class="mini-report-head"><span class="mini-icon"><svg><use href="#report"/></svg></span><div><strong>Помещение под кофейню</strong><span>42 м² · первый этаж</span></div><span class="demo-label">Пример</span></div>
           <div class="mini-finances"><div><span>Аренда в объявлении</span><strong>85 000 <small>₽/мес.</small></strong></div><div><span>Расчётный предел</span><strong>101 000 <small>₽/мес.</small></strong></div></div>
           <div class="mini-result"><span class="check-circle"><svg><use href="#check"/></svg></span><span>Есть запас в базовом сценарии</span><svg><use href="#arrow"/></svg></div>
@@ -74,48 +74,77 @@
     <section class="section container demo-section" id="demo">
       <div class="demo-intro">
         <div><p class="eyebrow">03 / Посмотрите на примере</p><h2>От бизнес-карточки<br><span>к подборке помещений.</span></h2></div>
-        <p>Задайте условия своего бизнеса и посмотрите, какие помещения подойдут по бюджету, площади и техническим требованиям.</p>
+        <p>Укажите условия бизнеса и сравните три помещения. У каждого будет рейтинг соответствия и короткое объяснение.</p>
       </div>
       <div class="demo-shell">
         <div class="demo-toolbar">
           <div class="demo-brand"><img class="demo-logo" src="assets/leasefit-logo.jpg" width="25" height="25" alt=""> LeaseFit <span>/ Подбор помещений</span></div>
-          <span class="sample-badge">Учебные данные</span>
+          <span class="sample-badge">Тестовые данные</span>
         </div>
         <div class="demo-matching">
           <form id="demo-profile" class="demo-profile" aria-labelledby="demo-profile-title" hidden>
             <h3 id="demo-profile-title">Бизнес-карточка</h3>
-            <p class="demo-muted">Новосибирск · учебный каталог</p>
             <div class="demo-fields">
-              <label class="demo-field demo-field-wide">Формат бизнеса
-                <select name="format" required>
+              <div class="demo-field">
+                <label for="demo-format">Формат бизнеса</label>
+                <select id="demo-format" name="format" required>
                   <option value="">Выберите формат</option>
-                  <option value="office">Офис без приёма клиентов</option>
-                  <option value="retail">Непродовольственный магазин</option>
-                  <option value="grocery">Продуктовый магазин</option>
+                  <option value="warehouse">Склады</option>
+                  <option value="retail">Магазин</option>
+                  <option value="bakery">Пекарня / малый общепит</option>
+                  <option value="office">Офис</option>
                 </select>
-              </label>
-              <label class="demo-field demo-field-wide">Бюджет на помещение, ₽/мес.
-                <input type="number" name="budget" min="0" step="1" inputmode="numeric" required>
-              </label>
-              <label class="demo-field">Площадь от, м²
-                <input type="number" name="areaMin" min="1" step="1" inputmode="numeric" required>
-              </label>
-              <label class="demo-field">Площадь до, м²
-                <input type="number" name="areaMax" min="1" step="1" inputmode="numeric" required>
-              </label>
-              <div class="demo-field demo-field-wide">
-                <label for="demo-power">Минимальная мощность, кВт</label>
-                <input id="demo-power" type="number" name="power" min="0" step="1" inputmode="numeric" aria-describedby="demo-power-note" required>
-                <span class="demo-muted" id="demo-power-note">Укажите 0, если мощность не важна.</span>
               </div>
-              <label class="demo-field demo-field-wide">Пожелание
-                <select name="wish">
-                  <option value="">Без пожеланий</option>
-                  <option value="entrance">Отдельный вход</option>
-                  <option value="windows">Витринные окна</option>
-                  <option value="parking">Парковка</option>
+              <div class="demo-field">
+                <label for="demo-district">Район Новосибирска</label>
+                <select id="demo-district" name="district">
+                  <option value="">Любой район</option>
+                  <option>Дзержинский</option>
+                  <option>Калининский</option>
+                  <option>Кировский</option>
+                  <option>Ленинский</option>
+                  <option>Октябрьский</option>
+                  <option>Центральный</option>
                 </select>
-              </label>
+              </div>
+              <p class="demo-muted demo-range-note">Любую границу интервала можно оставить пустой. Укажите 0 для цоколя, отрицательное число для подвала.</p>
+              <fieldset class="demo-range">
+                <legend>Бюджет, ₽/мес.</legend>
+                <div class="demo-range-inputs">
+                  <label><span>От</span><input type="number" name="budgetMin" min="0" step="1" inputmode="numeric" aria-label="Бюджет от, ₽/мес."></label>
+                  <label><span>До</span><input type="number" name="budgetMax" min="0" step="1" inputmode="numeric" aria-label="Бюджет до, ₽/мес."></label>
+                </div>
+              </fieldset>
+              <fieldset class="demo-range">
+                <legend>Площадь, м²</legend>
+                <div class="demo-range-inputs">
+                  <label><span>От</span><input type="number" name="areaMin" min="1" step="1" inputmode="numeric" aria-label="Площадь от, м²"></label>
+                  <label><span>До</span><input type="number" name="areaMax" min="1" step="1" inputmode="numeric" aria-label="Площадь до, м²"></label>
+                </div>
+              </fieldset>
+              <fieldset class="demo-range">
+                <legend>Мощность, кВт</legend>
+                <div class="demo-range-inputs">
+                  <label><span>От</span><input type="number" name="powerMin" min="0" step="1" inputmode="numeric" aria-label="Мощность от, кВт"></label>
+                  <label><span>До</span><input type="number" name="powerMax" min="0" step="1" inputmode="numeric" aria-label="Мощность до, кВт"></label>
+                </div>
+              </fieldset>
+              <fieldset class="demo-range">
+                <legend>Этаж</legend>
+                <div class="demo-range-inputs">
+                  <label><span>От</span><input type="number" name="floorMin" step="1" inputmode="text" aria-label="Этаж от"></label>
+                  <label><span>До</span><input type="number" name="floorMax" step="1" inputmode="text" aria-label="Этаж до"></label>
+                </div>
+              </fieldset>
+              <fieldset class="demo-extra">
+                <legend>Дополнительные параметры</legend>
+                <div class="demo-extra-options">
+                  <label><input type="checkbox" name="extras" value="parking"> Парковка</label>
+                  <label><input type="checkbox" name="extras" value="entrance"> Отдельный вход</label>
+                  <label><input type="checkbox" name="extras" value="water"> Водоснабжение</label>
+                  <label><input type="checkbox" name="extras" value="heating"> Отопление</label>
+                </div>
+              </fieldset>
             </div>
             <div class="demo-form-actions">
               <button type="submit" class="button primary">Подобрать помещения</button>
@@ -130,20 +159,28 @@
             </div>
             <div id="demo-results-content" hidden>
               <p class="demo-muted" id="demo-results-summary"></p>
-              <ol class="demo-properties" id="demo-recommended"></ol>
-              <p id="demo-no-match" class="demo-empty" hidden>Подходящих помещений в учебном каталоге нет. Посмотрите причины ниже или измените параметры карточки.</p>
-              <section id="demo-clarify" class="demo-result-group" aria-labelledby="demo-clarify-title" hidden>
-                <h4 id="demo-clarify-title">Требуют уточнения</h4>
-                <ul class="demo-properties" id="demo-clarify-list"></ul>
-              </section>
-              <details id="demo-excluded" class="demo-result-group" hidden>
-                <summary>Исключённые помещения <span id="demo-excluded-count"></span></summary>
-                <ul class="demo-properties" id="demo-excluded-list"></ul>
+              <ol class="demo-properties" id="demo-top"></ol>
+              <details class="demo-rating-guide">
+                <summary>Как считается рейтинг</summary>
+                <p>Рейтинг из 100 учитывает бюджет, площадь, мощность, этаж, район и отмеченные доппараметры. Отклонение до 15% по сумме, площади или мощности и разница в один этаж считаются близкими. Полное совпадение даёт 100 баллов, близкий вариант — от 50 до 89. Сильные отклонения или другой район дают от 0 до 49.</p>
               </details>
             </div>
+            <template id="demo-property-template">
+              <li class="demo-property">
+                <span class="demo-result-status" data-status></span>
+                <div class="demo-property-head">
+                  <strong data-name></strong>
+                  <span class="demo-rating" data-rating></span>
+                </div>
+                <p class="demo-property-metrics" data-metrics></p>
+                <p class="demo-muted" data-location></p>
+                <p class="demo-muted" data-cost></p>
+                <p class="demo-property-reasons" data-matches></p>
+                <p class="demo-property-reasons demo-property-issues" data-issues hidden></p>
+              </li>
+            </template>
           </div>
         </div>
-        <p class="demo-footer">В демо 9 вымышленных помещений. Данные карточки остаются в браузере.</p>
         <noscript><p class="demo-footer">Для подбора помещений включите JavaScript.</p></noscript>
       </div>
     </section>
